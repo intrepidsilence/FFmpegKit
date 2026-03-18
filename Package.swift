@@ -21,7 +21,7 @@ let package = Package(
         .library(name: "libass", targets: ["libfreetype", "libfribidi", "libharfbuzz", "libass"]),
         .library(name: "libmpv", targets: ["FFmpegKit", "libass", "libmpv"]),
         .executable(name: "ffmpeg", targets: ["ffmpeg"]),
-        .executable(name: "ffplay", targets: ["ffplay"]),
+
         .executable(name: "ffprobe", targets: ["ffprobe"]),
         .plugin(name: "BuildFFmpeg", targets: ["BuildFFmpeg"]),
     ],
@@ -74,13 +74,8 @@ let package = Package(
                 .linkedLibrary("z"),
             ]
         ),
-        .executableTarget(
-            name: "ffplay",
-            dependencies: [
-                "fftools",
-                "SDL2",
-            ]
-        ),
+
+
         .executableTarget(
             name: "ffprobe",
             dependencies: [
@@ -99,13 +94,8 @@ let package = Package(
                 "FFmpegKit",
             ]
         ),
-        .systemLibrary(
-            name: "SDL2",
-            pkgConfig: "sdl2",
-            providers: [
-                .brew(["sdl2"]),
-            ]
-        ),
+
+
 //        .target(
 //            name: "libavutil",
 //            cSettings: [.headerSearchPath("../")]
